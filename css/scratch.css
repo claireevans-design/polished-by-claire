@@ -1,0 +1,95 @@
+/* General page styling */
+body {
+    background-color: #F8EDF0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #49363D;
+    margin: 0;
+}
+
+/* Header */
+.header {
+    background-color: #A65D75;
+    color: white;
+    text-align: center;
+    padding: 40px;
+}
+
+/* Navigation */
+.navigation {
+    background-color: #EBD8DE;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Main content */
+.content {
+    background-color: #FFF9F5;
+    width: 80%;
+    margin: 30px auto;
+    padding: 30px;
+    border: 2px solid #C4A36B;
+    border-radius: 12px;
+}
+
+/* Headings */
+h1, h2 {
+    font-family: Georgia, serif;
+}
+
+h2 {
+    color: #A65D75;
+}
+
+/* Hyperlinks */
+a {
+    color: #915269;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Lists */
+li {
+    line-height: 1.8;
+}
+
+/* Footer */
+.footer {
+    background-color: #EBD8DE;
+    text-align: center;
+    padding: 25px;
+}
+/* Nail image gallery */
+.nail-gallery {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.nail-gallery img {
+    width: 250px;
+    height: 300px;
+    object-fit: cover;
+    border: 2px solid #C4A36B;
+    border-radius: 12px;
+    padding: 5px;
+    margin: 10px;
+}
+/* Embedded YouTube video */
+iframe {
+    display: block;
+    margin: 25px auto;
+    max-width: 100%;
+    border: none;
+    border-radius: 10px;
+}
+/* Interactive Tableau visualization */
+.tableauPlaceholder {
+    margin: 30px auto;
+    max-width: 100%;
+    overflow: hidden;
+    border: 2px solid #C4A36B;
+    border-radius: 10px;
+}
