@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nail Design Generator | Polished by Claire</title>
+
+    <style>
+        body {
+            background: linear-gradient(#EBD8DE, #FFF9F5);
+            font-family: Arial, sans-serif;
+            color: #49363D;
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            color: #A65D75;
+            text-align: center;
+            font-size: 42px;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            text-align: center;
+            color: #A65D75;
+        }
+
+        .subtitle {
+            text-align: center;
+        }
+
+        .studio {
+            max-width: 650px;
+            margin: 30px auto;
+            background-color: #FFF9F5;
+            padding: 35px;
+            border: 2px solid #C4A36B;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #C4A36B;
+            border-radius: 8px;
+            background-color: white;
+            color: #49363D;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: #A65D75;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #82465C;
+        }
+
+        #result {
+            display: none;
+            background-color: #F8EDF0;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .nail-preview {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .nail {
+            width: 17%;
+            max-width: 55px;
+            height: 110px;
+            border: 1px solid #B99887;
+            box-sizing: border-box;
+            box-shadow: inset 5px 0 8px rgba(255,255,255,0.5);
+        }
+
+        .almond {
+            border-radius: 65% 65% 35% 35%;
+        }
+
+        .square {
+            border-radius: 8px 8px 25px 25px;
+        }
+
+        .oval {
+            border-radius: 50% 50% 35% 35%;
+        }
+
+        .coffin {
+            clip-path: polygon(20% 0, 80% 0, 100% 85%,
+            85% 100%, 15% 100%, 0 85%);
+            border-radius: 5px 5px 20px 20px;
+        }
+
+        .palette {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .swatch {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid #C4A36B;
+            margin: 0 auto 8px;
+        }
+
+        .color-code {
+            font-size: 12px;
+        }
+
+        .price {
+            color: #A65D75;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .note {
+            font-size: 12px;
+        }
+
+        .secondary-button {
+            background-color: transparent;
+            color: #915269;
+            border: 1px solid #915269;
+        }
+
+        .secondary-button:hover {
+            background-color: #EBD8DE;
+        }
+
+        .navigation {
+            text-align: center;
+            margin: 25px;
+        }
+
+        a {
+            color: #915269;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        #copyStatus {
+            font-size: 14px;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 12px;
+            }
+
+            .studio {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .nail-preview {
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Polished by Claire</h1>
+
+    <div class="navigation">
+        <a href="../index.html">Professional Website</a> |
+        <a href="scratch.html">Scratch Page</a>
+    </div>
+
+    <div class="studio">
+
+        <h2>The Manicure Studio</h2>
+
+        <p class="subtitle">
+            Design your dream manicure based on your
+            personality, aesthetic, and occasion.
+        </p>
+
+        <label for="shape">Nail Shape</label>
+        <select id="shape">
+            <option>Almond</option>
+            <option>Square</option>
+            <option>Oval</option>
+            <option>Coffin</option>
+        </select>
+
+        <label for="length">Nail Length</label>
+        <select id="length">
+            <option>Short</option>
+            <option selected>Medium</option>
+            <option>Long</option>
+        </select>
+
+        <label for="aesthetic">Choose Your Aesthetic</label>
+        <select id="aesthetic">
+            <option>Clean Girl</option>
+            <option>Old Money</option>
+            <option>Coquette</option>
+            <option>Bold and Creative</option>
+            <option>Glamorous</option>
+            <option>Minimalist</option>
+        </select>
+
+        <label for="occasion">Occasion</label>
+        <select id="occasion">
+            <option>Everyday</option>
+            <option>Date Night</option>
+            <option>Wedding</option>
+            <option>Vacation</option>
+            <option>Holiday</option>
+        </select>
+
+        <button onclick="generateDesign()">
+            Generate My Manicure
+        </button>
+
+        <button class="secondary-button" onclick="surpriseMe()">
+            Surprise Me!
+        </button>
+
+        <div id="result">
+
+            <h2 id="designTitle"></h2>
+
+            <div class="nail-preview" id="nailPreview"></div>
+
+            <p id="designDescription"></p>
+
+            <h3>Your Color Palette</h3>
+
+            <div class="palette" id="palette"></div>
+
+            <h3>Estimated Appointment Price</h3>
+
+            <p class="price" id="price"></p>
+
+            <p class="note">
+                Illustrative pricing only.
+                Actual appointment prices may vary.
+            </p>
+
+            <button onclick="copyDesign()">
+                Copy My Nail Design
+            </button>
+
+            <p id="copyStatus" aria-live="polite"></p>
+
+        </div>
+
+    </div>
+
+    <p class="subtitle">
+        Created by Claire Evans in collaboration with AI
+    </p>
+
+    <script>
+
+        const designs = {
+            "Clean Girl": {
+                description: "Milky pink nails with a glossy pearl finish",
+                colors: ["#EAC7C9", "#F3DCD5", "#FFF4ED"],
+                price: 35
+            },
+
+            "Old Money": {
+                description: "Elegant sheer nude nails with delicate French tips",
+                colors: ["#D1AD99", "#E8CFC1", "#FFF8EF"],
+                price: 40
+            },
+
+            "Coquette": {
+                description: "Soft pink nails with miniature bows and romantic details",
+                colors: ["#E69CB5", "#F8D1DF", "#FFF2F6"],
+                price: 50
+            },
+
+            "Bold and Creative": {
+                description: "Colorful abstract nail art with playful accents",
+                colors: ["#DB6995", "#9B87CC", "#F3C36D"],
+                price: 55
+            },
+
+            "Glamorous": {
+                description: "Champagne chrome nails with luxurious gold accents",
+                colors: ["#C4A36B", "#E8D4B2", "#F8EEE7"],
+                price: 50
+            },
+
+            "Minimalist": {
+                description: "Neutral beige nails with delicate understated details",
+                colors: ["#C8AE9D", "#E5D5C7", "#F8F0E7"],
+                price: 35
+            }
+        };
+
+        const occasionDetails = {
+            "Everyday": "Keep the design simple and versatile.",
+            "Date Night": "Add a romantic accent nail.",
+            "Wedding": "Add delicate pearl or lace-inspired details.",
+            "Vacation": "Include a playful accent color.",
+            "Holiday": "Add a festive touch of shimmer."
+        };
+
+        let currentDesign = "";
+
+        function generateDesign() {
+
+            const shape = document.getElementById("shape").value;
+            const length = document.getElementById("length").value;
+            const aesthetic = document.getElementById("aesthetic").value;
+            const occasion = document.getElementById("occasion").value;
+
+            const design = designs[aesthetic];
+
+            let price = design.price;
+            let nailHeight = 110;
+
+            if (length === "Medium") {
+                price += 5;
+                nailHeight = 130;
+            }
+
+            if (length === "Long") {
+                price += 10;
+                nailHeight = 155;
+            }
+
+            if (occasion === "Wedding") {
+                price += 10;
+            }
+
+            const description =
+                length + " " + shape.toLowerCase() + " nails. " +
+                design.description + ". " +
+                occasionDetails[occasion];
+
+            document.getElementById("designTitle").textContent =
+                aesthetic + " Manicure";
+
+            document.getElementById("designDescription").textContent =
+                description;
+
+            document.getElementById("price").textContent =
+                "$" + price;
+
+            const preview = document.getElementById("nailPreview");
+            preview.innerHTML = "";
+
+            for (let i = 0; i < 5; i++) {
+
+                const nail = document.createElement("div");
+
+                nail.className = "nail " + shape.toLowerCase();
+
+                nail.style.backgroundColor =
+                    design.colors[i % design.colors.length];
+
+                nail.style.height = nailHeight + "px";
+
+                preview.appendChild(nail);
+            }
+
+            const palette = document.getElementById("palette");
+            palette.innerHTML = "";
+
+            design.colors.forEach(function(color) {
+
+                const item = document.createElement("div");
+
+                const swatch = document.createElement("div");
+                swatch.className = "swatch";
+                swatch.style.backgroundColor = color;
+
+                const code = document.createElement("div");
+                code.className = "color-code";
+                code.textContent = color;
+
+                item.appendChild(swatch);
+                item.appendChild(code);
+                palette.appendChild(item);
+            });
+
+            currentDesign =
+                "My Polished by Claire Manicure\n" +
+                description + "\n" +
+                "Occasion: " + occasion + "\n" +
+                "Color Palette: " + design.colors.join(", ") + "\n" +
+                "Estimated Price: $" + price;
+
+            document.getElementById("copyStatus").textContent = "";
+
+            document.getElementById("result").style.display = "block";
+        }
+
+        function surpriseMe() {
+
+            const selections = [
+                "shape", "length", "aesthetic", "occasion"
+            ];
+
+            selections.forEach(function(id) {
+
+                const dropdown = document.getElementById(id);
+
+                dropdown.selectedIndex =
+                    Math.floor(Math.random() * dropdown.options.length);
+            });
+
+            generateDesign();
+        }
+
+        async function copyDesign() {
+
+            try {
+                await navigator.clipboard.writeText(currentDesign);
+
+                document.getElementById("copyStatus").textContent =
+                    "Your manicure design has been copied!";
+            } catch (error) {
+                document.getElementById("copyStatus").textContent =
+                    "Automatic copying is unavailable. Copy your results manually.";
+            }
+        }
+
+    </script>
+
+</body>
+</html>

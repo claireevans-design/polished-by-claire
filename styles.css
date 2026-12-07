@@ -1,0 +1,196 @@
+/* Overall website style */
+body {
+    background-color: #FFF9F5;
+    background-image: linear-gradient(#F5DCE2, #FFF9F5);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #49363D;
+    font-size: 16px;
+    margin: 30px;
+}
+
+/* Main heading */
+h1 {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: bold;
+    color: #A65D75;
+    text-align: center;
+}
+
+/* Secondary headings */
+h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: #49363D;
+    text-align: center;
+}
+
+h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #A65D75;
+}
+
+/* Paragraphs */
+p {
+    line-height: 1.6;
+}
+
+/* Hyperlinks */
+a {
+    color: #A65D75;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Images */
+img {
+    border-style: solid;
+    border-width: 2px;
+    border-color: #C4A36B;
+    padding: 5px;
+    margin: 10px;
+    border-radius: 12px;
+}
+
+/* Navigation menu */
+.navigation {
+    background-color: #F5DCE2;
+    text-align: center;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+}
+
+.navigation a {
+    margin: 15px;
+}
+
+/* Custom text style */
+.highlight {
+    color: #A65D75;
+    font-weight: bold;
+    font-style: italic;
+}
+/* Decorative background banner */
+.banner {
+    background: #F5DCE2;
+    background-image: url("../images/nails.png");
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: contain;
+    padding: 40px;
+    margin: 20px 0;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #C4A36B;
+    border-radius: 12px;
+}
+
+.banner p {
+    width: 60%;
+    font-size: 1.2em;
+    font-weight: 700;
+}
+/* Homepage image positioning */
+.featured-image {
+    float: left;
+    width: 300px;
+    height: 400px;
+    margin-right: 40px;
+    margin-bottom: 20px;
+}
+/* Positioned image container */
+.featured-container {
+    position: relative;
+    float: left;
+    width: 324px;
+    margin-right: 40px;
+    margin-bottom: 20px;
+}
+
+.featured-container .featured-image {
+    float: none;
+    display: block;
+    margin: 0;
+}
+
+.photo-label {
+    position: absolute;
+    top: 25px;
+    left: 20px;
+    background-color: #F5DCE2;
+    color: #49363D;
+    padding: 10px;
+    border-radius: 5px;
+    z-index: 2;
+}
+/* Fixed button */
+.fixed-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #A65D75;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    z-index: 10;
+}/* Inline navigation links */
+.navigation a {
+    display: inline;
+}
+
+/* Block-level headings */
+h1, h2, h3 {
+    display: block;
+}
+
+/* Clear floated images */
+body::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+/* Override Bootstrap heading styles */
+h1, h2, h3 {
+    font-family: Georgia, serif;
+    font-weight: bold;
+}
+/* Professional Resume Styling */
+
+.resume-card {
+    background-color: #FFF9F5;
+    border: 1px solid #C4A36B;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.resume-card h3 {
+    color: #A65D75;
+    font-family: Georgia, serif;
+    border-bottom: 1px solid #C4A36B;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.resume-card h4 {
+    color: #49363D;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.resume-card li {
+    margin-bottom: 8px;
+}
+
+.resume-card p {
+    line-height: 1.6;
+}
